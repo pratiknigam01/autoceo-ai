@@ -1,0 +1,1 @@
+{"dependencies":{"pdfjs-dist":"5.4.624"},"type":"module","private":true,"scripts":{"dev":"node --use-env-proxy dev.mjs","test":"node build.mjs && node test.mjs"}}

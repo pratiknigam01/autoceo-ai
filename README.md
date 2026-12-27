@@ -1,5 +1,9 @@
 # AutoCEO AI
 
+[Open Tender Desk](https://autoceo-ai.sunnylotus256.chatgpt.site/tenders) · [Browser edition and tests](browser/README.md) · [Sales dashboard](https://autoceo-ai.sunnylotus256.chatgpt.site/)
+
+The tender workflow runs in the browser edition. The Python setup below runs the local sales planner.
+
 A local sales planning workspace for bulk suppliers. Turn a buyer list and a monthly target into a margin-checked allocation, inspect the decisions and review outreach drafts. The included example uses **fictional buyers** and illustrative biomass prices in Indian rupees.
 
 ## Run on macOS or Linux

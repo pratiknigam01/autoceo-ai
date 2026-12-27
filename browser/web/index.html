@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCEO AI • Sales workspace</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./planner.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" width="37" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#b5f1cf"/><path d="M8 29 19 9h4l10 20h-6l-6-13-7 13zm11 0 3-6 3 6" fill="#142b2d"/></svg>AutoCEO <em>AI</em></div>
+<small>WORKSPACE</small>
+<nav><a href="/tenders" style="font-weight:600;color:#b5f1cf">↗  Tender desk</a><button data-view="Overview"><i data-icon="home"></i>Overview</button><button data-view="Agent activity"><i data-icon="agent"></i>Agent activity</button><button data-view="Drafts"><i data-icon="mail"></i>Drafts <b id="count"></b></button><button data-view="History"><i data-icon="time"></i>History</button></nav>
+<div class="bottom"><small>DATA</small><a href="./sample.csv" download><i data-icon="download"></i>CSV template</a>
+<div class="local"><span></span> Browser workspace</div></div>
+</aside>
+<main>
+<header><div class="crumb">Sales planning &nbsp; / &nbsp; <strong id="page"></strong></div><button id="new" class="primary">＋ &nbsp; New plan</button></header>
+<div id="alert" role="alert"></div>
+<div id="content" aria-live="polite">Loading workspace…</div>
+<footer>Plans stay in this tab until you refresh or close it. Export to keep a copy.<br>Planning estimates only · Verify demand, specifications and prices with buyers before outreach.</footer>
+</main>
+<dialog id="modal">
+<form id="brief" autocomplete="off">
+<div class="row"><h2>Plan monthly sales</h2><button id="close" type="button" aria-label="Close">✕</button></div>
+<label>Objective<input name="goal" required maxlength="240" minlength="3" value="Maximize profit from monthly biomass sales"></label>
+<p>Choose one priority in plain English — profit, nearby buyers or spread orders evenly. Use the fields below for all numeric constraints.</p>
+<div class="fields">
+<label>Product<input name="product" required maxlength="60" value="Biomass briquettes"></label>
+<label>Monthly target (t)<input name="target" type="number" value="2000" required min="1" max="100000"></label>
+<label>Supply cost (₹/t)<input name="cost" type="number" value="6500" required min="0" max="1000000"></label>
+<label>Freight (₹/t/km)<input name="rate" type="number" value="3" required min="0" max="1000"></label>
+<label>Min. margin (₹/t)<input name="floor" type="number" value="1500" required min="0" max="1000000"></label>
+<label>Planner<select name="mode"><option value="offline">Automatic (ML)</option><option value="profit">Highest margin</option><option value="nearby">Nearest buyers</option><option value="spread">Spread evenly</option></select></label>
+</div>
+<label>Buyer list<select id="dataset"><option value="sample">Fictional demo buyers</option><option value="csv">Choose CSV</option></select></label>
+<input id="csv" type="file" accept=".csv" hidden>
+<p>Use the <a href="./sample.csv" download>CSV template</a> for up to 200 buyers. CSV files stay in your browser. Export a report to keep a copy.</p>
+<div id="error" role="alert"></div>
+<button id="submit" class="primary">Run agents →</button>
+</form>
+</dialog>
+</body></html>
